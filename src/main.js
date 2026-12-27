@@ -130,7 +130,7 @@ async function play() {
   tv.lightTo = 1; tv.clip = null;
   flick();
   if (camera) { head.calibrate(); say('Regarde la télé'); }
-  else say('Touche un côté', "pour changer d'artiste");
+  else invite();
 }
 
 function say(big, sub, ms = Infinity) {
@@ -139,6 +139,19 @@ function say(big, sub, ms = Infinity) {
   if (view.corner) { view = next; tv.textAlpha = 1; paint(); } else show(next);
   fadeAt = performance.now() + ms;
   live.textContent = [big, sub].filter(Boolean).join(', ');
+}
+
+// Tête au centre : on indique quoi faire et qui on va entendre de chaque côté.
+function invite() {
+  const next = (side, list) => list[(picks[side] + 1) % list.length].artist;
+  view = {
+    corner: 'Menu', leave,
+    now: `${riddim.name}, l'instru`,
+    ask: `${camera ? 'Tourne la tête' : 'Touche un côté'} pour entendre`,
+    sides: [['À gauche', next(-1, riddim.left)], ['À droite', next(1, riddim.right)]],
+  };
+  show(view, 0.35);
+  live.textContent = [view.now, view.ask, ...view.sides.map((s) => s.join(' '))].join('. ');
 }
 
 const current = () => (!channel ? 0 : channel < 0 ? 1 + picks[-1] : 1 + riddim.left.length + picks[1]);
@@ -158,7 +171,7 @@ function go(to) {
     t.video.play().catch(() => {});
   }
   tv.clip = t.video || null;
-  if (to) say(t.artist, t.title); else say(riddim.name, "L'instru seule", 3500);
+  if (to) say(t.artist, t.title); else invite();
 }
 const step = (d) => go(Math.max(-1, Math.min(1, channel + d)));
 
@@ -184,7 +197,7 @@ function follow(now) {
     else if (now - head.seen < 200 && lost) say('Regarde la télé');
     return;
   }
-  if (!was) say('Tourne la tête', "à gauche ou à droite");
+  if (!was) invite();
   if (now - head.seen > 5000) { go(0); return head.calibrate(); }
 
   const side = head.yaw > 0 ? -1 : 1, angle = Math.abs(head.yaw);

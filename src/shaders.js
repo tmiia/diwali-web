@@ -34,7 +34,9 @@ vec3 neutral(vec2 p){
   float band = smoothstep(.13, 0., abs(fract(p.y * .8 + uTime * .06) - .5));
   float l = (.40 + (snow(q) - .5) * .62) * weave * (1. - band * .28);
   float light = .16 + (1.25 + uBass * .75) * exp(-r * r * (5.2 - uBass * 1.6)) + .22 * exp(-r * 1.6);
-  return vec3(l * light * uLight);
+  // Plus sombre en haut et en bas, là où se trouve le texte.
+  float calm = 1. - .74 * smoothstep(.36, .10, p.y) - .55 * smoothstep(.78, .92, p.y);
+  return vec3(l * light * uLight * calm);
 }
 vec3 clip(vec2 p){
   float k = uClipAspect / (uSize.x / uSize.y);

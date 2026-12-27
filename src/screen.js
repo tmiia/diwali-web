@@ -56,7 +56,7 @@ export class Screen {
     g.restore();
   }
 
-  // view : { hero, credit, many, title, text, note, rows, corner, big, sub }
+  // view : { hero, credit, many, title, text, note, rows, corner, now, ask, sides, big, sub }
   // Renvoie les zones cliquables : boutons, puis flèches, puis coin.
   // age : secondes depuis l'arrivée de l'écran, pour animer l'apparition.
   draw(tv, view, active = -1, age = Infinity) {
@@ -142,6 +142,24 @@ export class Screen {
       g.fillStyle = on ? BLACK : WHITE;
       g.fillText(view.corner, x, y + body);
       boxes.push({ x: x - 14, y: y - 16, w: w + 28, h: 48 });
+    }
+
+    // Ce qu'on entend, en face du menu.
+    if (view.now) { g.fillStyle = GREY; g.fillText(view.now, W - x - wide(view.now), y + body); }
+
+    // Consigne en bas, puis qui on entend de chaque côté.
+    if (view.sides) {
+      const col = tall ? (W - x * 2 - 24) / 2 : body * 24;
+      const blocks = view.sides.map((s) => s.map((t) => this.#lines(t, (l) => wide(l) <= col)));
+      const count = Math.max(...blocks.map((b) => b.flat().length));
+      const top = H - y - (count - 1) * lh - lh * 1.6;
+      g.shadowColor = '#000'; g.shadowBlur = 8 * px;
+      this.#rise(0, top - lh * 0.8, lh * 1.1, () => { g.fillStyle = WHITE; g.fillText(view.ask, (W - wide(view.ask)) / 2, top); });
+      blocks.forEach(([ask, who], side) => [...ask, ...who].forEach((l, i) => {
+        const at = H - y - (count - 1 - i) * lh, left = side ? W - x - wide(l) : x;
+        this.#rise(1 + i + side, at - lh * 0.8, lh * 1.1, () => { g.fillStyle = i < ask.length ? GREY : WHITE; g.fillText(l, left, at); });
+      }));
+      g.shadowBlur = 0;
     }
 
     if (view.big) {
