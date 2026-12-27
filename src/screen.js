@@ -68,7 +68,7 @@ export class Screen {
     g.textBaseline = 'alphabetic'; g.textAlign = 'left';
 
     const px = tv.mapW / W, rows = view.rows || [], boxes = [];
-    const body = tall ? 12 : W > 1500 ? 14 : 12, lh = body * 1.6;
+    const body = tall ? 12 : W > 1500 ? 14 : 12, lh = body * 1.3;
     const x = Math.max(30, W * 0.06), y = Math.max(34, H * (tall ? 0.06 : 0.09));
     const wide = (s) => { this.#mono(body); return g.measureText(s).width; };
 
@@ -82,7 +82,7 @@ export class Screen {
       const room = tall ? W - x * 2 : Math.min(W - x * 2 - total - 40, body * 22);
       const fits = (s) => wide(s) <= room;
       const main = view.text ? this.#lines(view.text, fits) : [], note = view.note ? this.#lines(view.note, fits) : [];
-      let ty = (tall && rows.length ? by - 24 : H - y - (rows.length ? rowH / 2 - body * 0.36 : 0)) - (main.length + note.length - 1) * lh;
+      let ty = (tall && rows.length ? by - 20 : H - y - (rows.length ? rowH / 2 - body * 0.36 : 0)) - (main.length + note.length - 1) * lh;
       bottom = Math.min(bottom, ty - lh);
       g.fillStyle = WHITE;
       if (view.title) {
@@ -108,7 +108,7 @@ export class Screen {
       const fade = (d) => { const v = Math.min(1, Math.max(0, (age - d) / FADE)); return v * v * (3 - 2 * v); };
       g.fillStyle = WHITE; g.globalAlpha = fade(0);
       word.draw((W - word.width) / 2, heroY + size * 0.35);
-      const under = heroY + size * 0.35 + body * 2.4;
+      const under = heroY + size * 0.35 + body * 1.8;
       if (under < bottom) { g.globalAlpha = fade(0.35); g.fillStyle = GREY; g.fillText(view.credit, (W - wide(view.credit)) / 2, under); }
       g.globalAlpha = 1;
     }
@@ -152,7 +152,7 @@ export class Screen {
       const col = tall ? (W - x * 2 - 24) / 2 : body * 24;
       const blocks = view.sides.map((s) => s.map((t) => this.#lines(t, (l) => wide(l) <= col)));
       const count = Math.max(...blocks.map((b) => b.flat().length));
-      const top = H - y - (count - 1) * lh - lh * 1.6;
+      const top = H - y - (count - 1) * lh - lh * 1.5;
       g.shadowColor = '#000'; g.shadowBlur = 8 * px;
       this.#rise(0, top - lh * 0.8, lh * 1.1, () => { g.fillStyle = WHITE; g.fillText(view.ask, (W - wide(view.ask)) / 2, top); });
       blocks.forEach(([ask, who], side) => [...ask, ...who].forEach((l, i) => {
@@ -165,9 +165,9 @@ export class Screen {
     if (view.big) {
       const size = tall ? 24 : Math.max(24, Math.min(38, W / 38));
       const names = this.#lines(view.big, (s) => this.#caps(s, size).width <= W - x * 2);
-      const base = H - y - (view.sub ? body * 2 : 0);
+      const base = H - y - (view.sub ? body * 1.35 : 0);
       g.fillStyle = WHITE; g.shadowColor = '#000'; g.shadowBlur = 10 * px;
-      names.forEach((l, i) => this.#caps(l, size).draw(x, base - (names.length - 1 - i) * size * 1.02));
+      names.forEach((l, i) => this.#caps(l, size).draw(x, base - (names.length - 1 - i) * size * 0.94));
       if (view.sub) { this.#mono(body); g.fillText(view.sub, x, H - y); }
       g.shadowBlur = 0;
     }
