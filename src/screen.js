@@ -79,7 +79,7 @@ export class Screen {
 
     let bottom = rows.length ? by : H - y, heroY = H / 2;
     if (view.text || view.title) {
-      const room = tall ? W - x * 2 : Math.min(W - x * 2 - total - 40, body * 22);
+      const room = Math.min(W - x * 2 - (tall ? 0 : total + 40), body * 22);
       const fits = (s) => wide(s) <= room;
       const main = view.text ? this.#lines(view.text, fits) : [], note = view.note ? this.#lines(view.note, fits) : [];
       let ty = (tall && rows.length ? by - 20 : H - y - (rows.length ? rowH / 2 - body * 0.36 : 0)) - (main.length + note.length - 1) * lh;
@@ -140,7 +140,9 @@ export class Screen {
       g.fillStyle = WHITE;
       if (on) g.fillRect(x - 8, y - 6, w + 16, body * 2);
       g.fillStyle = on ? BLACK : WHITE;
-      g.fillText(view.corner, x, y + body);
+      if (!on) { g.shadowColor = '#000'; g.shadowBlur = 6 * px; }
+      for (let i = 0; i < (on ? 1 : 3); i++) g.fillText(view.corner, x, y + body); // ombre renforcée
+      g.shadowBlur = 0;
       boxes.push({ x: x - 14, y: y - 16, w: w + 28, h: 48 });
     }
 

@@ -113,7 +113,7 @@ void main(){
     // Le verre s'assombrit en tournant vers les bords.
     vec2 k = c * c;
     col *= 1. - .30 * dot(k, k);
-    col *= mix(.35, 1., smoothstep(0., -M * .10, sd));
+    col *= mix(.4, 1., smoothstep(0., -M * .06, sd));
     // Reflets de la pièce : ils glissent quand la tête bouge.
     vec2 w = px / M - vec2(uHeadX * .10, 0.);
     float win = smoothstep(.30, .0, abs(w.x + w.y * .22 - .52 * uHalf.x / M) - .10) * smoothstep(-.25, .75, w.y * M / uHalf.y);
@@ -121,7 +121,7 @@ void main(){
     col += win * .032 + top * .045 + .016;
     col *= smoothstep(1., -1., sd);
   } else {
-    float s = clamp(sd / (M * .07 + 5. * uDpr), 0., 1.);
+    float s = clamp(sd / (M * .016 + 2. * uDpr), 0., 1.);
     // Pente intérieure : plastique brillant qui renvoie l'image.
     vec2 m = 1. - abs(1. - abs(uv));
     vec3 r = textureLod(tMap, clamp(m, .02, .98), 4.).rgb * on;

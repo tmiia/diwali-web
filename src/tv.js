@@ -54,11 +54,12 @@ export class TV {
     const gl = this.gl, w = innerWidth, h = innerHeight, short = Math.min(w, h);
     this.dpr = Math.min(devicePixelRatio || 1, 2);
     this.canvas.width = Math.round(w * this.dpr); this.canvas.height = Math.round(h * this.dpr);
-    const edge = Math.max(12, Math.min(64, short * 0.07));
+    // Épaisseur du cadre autour du tube, en px.
+    const edge = Math.max(4, Math.min(12, short * 0.012));
     this.width = w - edge * 2; this.height = h - edge * 2;
-    const bow = Math.min(this.width, this.height) * 0.036;
+    const bow = Math.min(this.width, this.height) * 0.024;
     this.bow = [(bow * 2) / this.width, (bow * 2) / this.height];
-    this.round = Math.min(this.width, this.height) * 0.075;
+    this.round = Math.min(this.width, this.height) * 0.065;
     this.mapW = Math.round(this.width * this.dpr); this.mapH = Math.round(this.height * this.dpr);
     gl.bindTexture(gl.TEXTURE_2D, this.map);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, this.mapW, this.mapH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
