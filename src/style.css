@@ -1,0 +1,10 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #050505; overscroll-behavior: none; }
+body { font: 14px/1.6 'Departure Mono', monospace; color: #e8e8e8; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#tv { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+/* Le texte visible est dessiné dans le tube. Ces éléments le rendent cliquable et lisible par un lecteur d'écran. */
+#ui { position: fixed; inset: 0; pointer-events: none; }
+#ui button { position: absolute; pointer-events: auto; background: none; border: 0; padding: 0; color: transparent; font-size: 1px; overflow: hidden; cursor: pointer; outline: none; touch-action: manipulation; }
+#ui h1, #ui p, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fail, noscript { position: fixed; inset: 0; display: grid; place-content: center; padding: 32px; text-align: center; }
