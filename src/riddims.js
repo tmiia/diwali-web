@@ -23,5 +23,8 @@ export const RIDDIMS = [
 // Rotation de la tête, en degrés : au-delà de enter on zappe, en dessous de exit on revient au centre.
 export const HEAD = { enter: 17, exit: 10 };
 
+// Volume de l'instru seule, de 0 à 1. Les versions avec artiste sont à 1.
+export const INSTRU_VOLUME = 0.55;
+
 // 0 : clips en noir et blanc. 1 : en couleur.
 export const CLIP_COLOR = 0;

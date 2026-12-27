@@ -1,3 +1,8 @@
+import { INSTRU_VOLUME } from './riddims.js';
+
+// La piste 0 est l'instru.
+const volume = (i) => (i ? 1 : INSTRU_VOLUME);
+
 export class Sound {
   tracks = [];
 
@@ -49,7 +54,7 @@ export class Sound {
     this.tracks = buffers.map((buffer, i) => {
       const src = this.ctx.createBufferSource(), gain = this.ctx.createGain();
       src.buffer = buffer; src.loop = true; src.loopEnd = this.loop;
-      gain.gain.value = i ? 0 : 1;
+      gain.gain.value = i ? 0 : volume(0);
       src.connect(gain).connect(this.duck);
       src.start(this.t0);
       return { src, gain };
@@ -66,7 +71,7 @@ export class Sound {
 
   zap(i) {
     const t = this.ctx.currentTime, d = this.duck.gain, b = this.burst.gain;
-    this.tracks.forEach(({ gain }, k) => gain.gain.setTargetAtTime(k === i ? 1 : 0, t + 0.09, 0.02));
+    this.tracks.forEach(({ gain }, k) => gain.gain.setTargetAtTime(k === i ? volume(k) : 0, t + 0.09, 0.02));
     d.cancelScheduledValues(t); d.setTargetAtTime(0.12, t, 0.012); d.setTargetAtTime(1, t + 0.2, 0.05);
     b.cancelScheduledValues(t); b.setTargetAtTime(0.28, t, 0.008); b.setTargetAtTime(0, t + 0.17, 0.045);
   }
