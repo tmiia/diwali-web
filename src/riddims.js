@@ -6,7 +6,7 @@
 export const RIDDIMS = [
   {
     name: 'Diwali',
-    credit: 'Lenky, 2002',
+    credit: 'Lenky, créé en 1998',
     loop: 38.325, // 16 mesures
     audio: '/media/diwali/instru.mp3',
     left: [
